@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anasayfa</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">   
+    <link rel="shortcut icon" href="/static/favicon.ico">
+    <link rel="stylesheet" href="/static/anasayfa.css">
+    
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="brand-name">BARÜ CHAT <i class=" fas fa-comment"></i></div>
+        <a href="/cikis"><b>Çıkış için tıklayınız</b></a>
+    </header>
+    <div class="container">
+        <div class="sidebar">
+            <h1><a href="/anasayfa">Kullanıcı Listesi</a></h1>
+            <ul>
+                {% for user in users %}
+                <li>
+                    <a href="{{ url_for('user_chat', user_id=user['_id']) }}">{{ user['_id'] }}</a>
+                    <span class="status" id="status-{{ user['_id'] }}">
+                        {% if user['_id'] in active_users %}
+                        🟢
+                        {% else %}
+                        🔴
+                        {% endif %}
+                    </span>
+                </li>
+                {% endfor %}
+            </ul>
+            
+            <div id="profil">
+                
+                <h1><i class="fas fa-user"></i>  {{ user_name }}</h1>
+            </div>
+
+        </div>
+        <div class="content">
+            <div class="welcome-message">
+                <h1>BARÜ Chat'e hoş geldiniz!</h1>
+                <p>Mesajlaşmak için hemen bir kullanıcı seçin.</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

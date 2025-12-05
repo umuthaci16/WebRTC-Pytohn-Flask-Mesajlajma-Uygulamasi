@@ -1,0 +1,219 @@
+/* Genel stil ayarları */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    margin-top: auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.logo i {
+    color: #007bff;
+    font-size: 16px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+   
+  }
+
+/* Header stili */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #25D366;
+    padding: 10px 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+    
+    margin: 0;
+    font-size: 20px;
+    color: #fdfdfd;
+}
+
+header a {
+    text-decoration: none;
+    color: #fdfdfd;
+}
+
+header a:hover {
+    text-decoration: none;
+}
+
+/* Ana konteyner stili */
+.container {
+    display: flex;
+    flex: 1;
+}
+
+/* Sol panel (Kullanıcı listesi) stili */
+#userPanel {
+    width: 200px;
+    background-color: #fff;
+    border-right: 1px solid #ddd;
+    padding: 10px;
+    overflow-y: auto;
+    height: 89vh;
+}
+
+#userPanel h1 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+#userPanel h1 a {
+    text-decoration: none;
+    color: #044e09;
+}
+
+#userList {
+    list-style-type: none;
+    padding: 0;
+}
+
+#userList li {
+    padding: 5px;
+    border-bottom: 1px solid #eee;
+    text-decoration: none;
+
+}
+
+#userList li a {
+    text-decoration: none;
+    color: #044e09;
+    
+}
+
+#userList li a:hover {
+    text-decoration: none;
+}
+
+
+/* Sağ panel (Mesajlaşma alanı) stili */
+#chatPanel {
+    flex: 1;
+    padding: 20px;
+    margin-bottom: 40 px;
+    
+}
+#chatPanel h1 {
+    color: #25D366;
+    margin-top: 0;
+    margin-bottom: 0;
+    
+}
+#messageList {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 10px;
+    
+    overflow-y: scroll;
+   
+    margin-top: 0px;
+    max-height: 320px; /* Adjust the height as needed */
+    overflow-y: auto; 
+}
+
+#messageList li {
+    padding: 5px;
+    border-bottom: 1px solid #eee;
+   
+}
+
+#messageForm {
+    display: flex;
+    margin-bottom: 10px;
+}
+#searchForm {
+    display: flex;
+    margin-bottom:0px;
+    
+    width: 400px;
+}
+
+#searchButton {
+    transition: ease-in-out 0.2s;
+
+    display: block;
+    margin: 20px auto;
+    padding: 5px 10px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#formButton{
+    transition: ease-in-out 0.2s;
+    border-radius: 5px;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #28a745;
+    
+}
+
+#searchButton:hover {
+    transition: ease-in-out 0.2s;
+    background-color: #218838;
+}
+#searchInput {
+    flex: 1;
+    width: 400px;
+    height: 30px;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-right: 5px;
+    margin-top: 11px;
+}
+
+
+
+#messageInput {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-right: 10px;
+}
+
+#sendButton {
+    padding: 10px 20px;
+    border: none;
+    background-color: #28a745;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#sendButton:hover {
+    background-color: #218838;
+}
+
+#profil {
+    position:  fixed;
+    bottom: 0;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: left;
+    width: 150px;
+  
+}
+
+.status.active {
+    color: green;
+}
+.status.inactive {
+    color: gray;
+}

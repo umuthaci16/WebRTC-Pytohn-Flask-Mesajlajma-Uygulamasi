@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ user1_id }} ve {{ user2_id }} Mesajlaşma</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <link rel="stylesheet" href="/static/chat.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="brand-name">BARÜ CHAT <i class=" fas fa-comment"></i></div>
+        <a href="/cikis"><b>Çıkış için tıklayınız</b></a>
+    </header>
+
+    <div class="container">
+        <div id="userPanel">
+            <h1><a href="/anasayfa">Kullanıcı Listesi</a></h1>
+            <ul id="userList">
+                {% for user in users %}
+                <li id="user-{{ user['_id'] }}">
+                    <a href="{{ url_for('user_chat', user_id=user['_id']) }}">{{ user['_id'] }}</a>
+                    <span class="status" id="status-{{ user['_id'] }}">
+                        {% if user['_id'] in active_users %}
+                        🟢
+                        {% else %}
+                        🔴
+                        {% endif %}
+                    </span>
+                </li>
+                {% endfor %}
+            </ul>
+            <div id="profil">
+
+                <h1><i class="fas fa-user"></i> {{ user_name }}</h1>
+            </div>
+        </div>
+
+
+        <div id="chatPanel">
+            <h1>{{ user2_id }}</h1>
+
+            <form id="searchForm" action="{{ url_for('search_message', room=room,receiver=user2_id) }}" method="POST">
+                <input type="text" placeholder="Aramak istediğiniz mesajı yazın..." id="searchInput" name="searchInput">
+                <button id="searchButton" type="submit">Ara</button>
+            </form>
+
+
+
+            <ul id="messageList">
+                {% for message in messages %}
+                <li>
+                    <strong>{{ message.sender }}</strong> <small>{{message.timestamp}}</small> tarihinde
+                    <p>{{ message.text }}</p>
+                    <form action="{{ url_for('delete_message', message_id=message['_id']) }}" method="POST">
+                        <button id="formButton" type="submit">Sil</button>
+                    </form>
+                    <form action="{{ url_for('edit_message', message_id=message['_id']) }}" method="POST">
+                        <input type="text" name="new_message" placeholder="Yeni mesajı yazın..." required>
+                        <button id="formButton" type="submit">Düzenle</button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+
+            {% for message in messages %}
+            <p>{{ message }}</p>
+            {% endfor %}
+
+            {% endif %}
+            {% endwith %}
+            <form id="messageForm">
+                <input type="text" id="messageInput" name="messageInput" placeholder="Mesajınızı yazın..." required>
+                <button id="sendButton" type="submit">Gönder</button>
+            </form>
+        </div>
+    </div>
+
+
+
+    <script>
+        const socket = io();
+        const room = "{{ room }}";
+        const messageID = null;
+        const sender = "{{ user1_id }}";  // Şu anki kullanıcı
+        const receiver = "{{ user2_id }}";  // Mesajlaşma yapılacak kullanıcı
+        const messageList = document.getElementById('messageList');
+        const messageForm = document.getElementById('messageForm');
+        const messageInput = document.getElementById('messageInput');
+
+        // Odaya katıl
+        socket.emit('join_room', { room: room });
+
+        // Mesaj gönderme
+        messageForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const message = messageInput.value;
+            socket.emit('send_message', { room: room, message: message, sender: sender, receiver: receiver, messageID: messageID });
+            messageInput.value = '';
+        });
+
+        // Yeni mesaj alındığında listeye ekle
+        socket.on('receive_message', (data) => {
+            const newMessage = document.createElement('li');
+            newMessage.innerHTML = `
+            <strong>${data.sender}</strong>     <small>${data.timestamp}</small> tarihinde
+            <p>${data.text}</p>
+            
+            <form action="/delete_message/${data.messageID}" method="POST">
+                <button id="formButton" type="submit">Sil</button>
+            </form>
+            <form action="/edit_message/${data.messageID}" method="POST">
+                <input type="text" name="new_message" placeholder="Yeni mesajı yazın..." required>
+                <button id="formButton" type="submit">Düzenle</button>
+            </form>
+            
+            
+            
+            `;
+            messageList.appendChild(newMessage);
+        });
+
+        
+    </script>
+</body>
+
+</html>

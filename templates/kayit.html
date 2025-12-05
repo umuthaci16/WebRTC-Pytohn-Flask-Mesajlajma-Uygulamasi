@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARÜ-CHAT Kayıt Sayfası</title>
+    <link rel="shortcut icon" href="/static/favicon.ico">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/kayit.css">
+
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="brand-name">BARÜ CHAT</div>
+    </div>
+    <div class="container">
+        <div class="register-box">
+            <h2>Kayıt Ol</h2>
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                
+                {% for message in messages %}
+                   <p>{{ message }}</p>
+                {% endfor %}
+                
+            {% endif %}
+        {% endwith %}
+            <form id="registerForm", method="POST" action="/kayit">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="username" placeholder="Kullanıcı adı" required>
+                </div>
+              
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" placeholder="E-posta" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" placeholder="Şifre" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password"  name="confirmPassword" placeholder="Şifre Tekrar" required>
+                </div>
+                <div class="error-message" id="passwordError">Şifreler eşleşmiyor!</div>
+                <button type="submit">Kayıt Ol</button>
+            </form>
+            <div class="toggle-form">
+                <p>Zaten hesabınız var mı? <a href="giris">Giriş Yap</a></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const passwordError = document.getElementById('passwordError');
+
+            if (password !== confirmPassword) {
+                event.preventDefault();
+                passwordError.style.display = 'block';
+            } else {
+                passwordError.style.display = 'none';
+            }
+        });
+
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const passwordError = document.getElementById('passwordError');
+
+            if (password !== confirmPassword) {
+                passwordError.style.display = 'block';
+            } else {
+                passwordError.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

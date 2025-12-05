@@ -1,0 +1,101 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url(d2a77609f5d97b9081b117c8f699bd37.jpg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.header {
+    background-color: #25D366;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+}
+.logo {
+    width: 30px;
+    height: 30px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+}
+.logo i {
+    color: #007bff;
+    font-size: 16px;
+}
+.brand-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+}
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    padding: 20px;
+}
+.register-box {
+    width: 400px;
+    background-color: #25D366;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: 20px;
+    box-sizing: border-box;
+}
+h2 {
+    text-align: center;
+    color: #333;
+    margin-top: 0;
+}
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+.input-group i {
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    color: #888;
+}
+input {
+    width: 100%;
+    padding: 10px 10px 10px 35px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+button:hover {
+    background-color: #0056b3;
+}
+.toggle-form {
+    text-align: center;
+    margin-top: 20px;
+}
+.toggle-form a {
+    color: #007bff;
+    text-decoration: none;
+}
+.toggle-form a:hover {
+    text-decoration: underline;
+}
+.error-message {
+    color: #ff0000;
+    font-size: 14px;
+    margin-top: 5px;
+    display: none;
+}
